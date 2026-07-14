@@ -1,120 +1,129 @@
-# Splitr 💸
+# Expense Tracker 
 
-A modern expense splitting app that makes it easy to track shared expenses and settle up with friends and groups — built with Next.js, Convex, and Clerk.
+Expense Tracker is a full-stack web application designed to simplify shared expense management. It allows users to create groups, record expenses, track individual balances, and easily understand who owes whom.
 
----
-
-## Features
-
-- **Group Expense Tracking** — Create groups and add shared expenses between members
-- **Balance Calculation** — Automatically calculates who owes who and how much
-- **Authentication** — Secure sign-in and user management via Clerk
-- **Real-time Updates** — Live syncing powered by Convex
-- **Add Expenses** — Log new expenses with amounts, descriptions, and splits
+Built using **Next.js, Convex, Clerk, Inngest, and Tailwind CSS**, the application provides secure authentication, real-time data synchronization, and a modern responsive user experience.
 
 ---
 
-## Tech Stack
+# Key Features
 
-| Technology | Purpose |
-|------------|---------|
-| [Next.js](https://nextjs.org/) | React framework (App Router) |
-| [Convex](https://convex.dev/) | Backend, database & real-time sync |
-| [Clerk](https://clerk.com/) | Authentication & user management |
-| [Inngest](https://www.inngest.com/) | Background jobs & event-driven functions |
-| [Tailwind CSS](https://tailwindcss.com/) | Styling |
+## Group Management
 
----
+Create groups for friends, roommates, trips, events, or teams and manage shared expenses in one place.
 
-## Getting Started
+## Expense Management
 
-### Prerequisites
+Add expenses by entering the amount, description, payer, and how the expense should be divided among group members.
 
-- Node.js 18+
-- A [Convex](https://dashboard.convex.dev/) account
-- A [Clerk](https://dashboard.clerk.com/) account
+## Automatic Balance Calculation
 
-### 1. Clone the repository
+Balances are calculated automatically, making it easy to identify how much each member owes or should receive.
 
-```bash
-git clone https://github.com/your-username/splitr.git
-cd splitr
-```
+## Secure Authentication
 
-### 2. Install dependencies
+User registration, login, and account management are handled securely using Clerk.
 
-```bash
-npm install
-```
+## Real-Time Data Synchronization
 
-### 3. Set up environment variables
+Convex provides real-time updates, ensuring expense and balance information stays synchronized across users.
 
-Create a `.env.local` file in the root of your project:
+## Background Processing
 
-```env
-# Clerk
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
-CLERK_SECRET_KEY=your_clerk_secret_key
+Inngest is used to handle background jobs and event-driven workflows.
 
-# Convex
-NEXT_PUBLIC_CONVEX_URL=your_convex_deployment_url
-```
+## Modern User Interface
 
-### 4. Start the Convex development server
-
-```bash
-npx convex dev
-```
-
-### 5. Run the Next.js development server
-
-In a separate terminal:
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Tailwind CSS provides a clean, responsive, and user-friendly interface.
 
 ---
 
-## Project Structure
+##  Technologies Used
 
-```
+| Technology   | Usage                                                     |
+| ------------ | --------------------------------------------------------- |
+| Next.js      | Frontend development and App Router                       |
+| Convex       | Backend services, database, and real-time synchronization |
+| Clerk        | Authentication and user management                        |
+| Inngest      | Background jobs and event-driven workflows                |
+| Tailwind CSS | Responsive UI design and styling                          |
+
+---
+
+##  Running the Project Locally
+
+## Requirements
+
+Before starting the project, make sure you have:
+
+* Node.js version 18 or above
+* npm installed
+* A Convex account
+* A Clerk account
+
+
+
+##  Project Organization
+
+```text
 splitr/
-├── app/                    # Next.js App Router pages
+│
+├── app/
 │   ├── api/
-│   │   └── inngest/        # Inngest serverless functions route
+│   │   └── inngest/
 │   ├── expenses/
-│   │   └── new/            # Add new expense page
-│   └── layout.js           # Root layout with Clerk provider
-├── convex/                 # Convex backend
-│   ├── groups.js           # Group & balance logic
-│   └── schema.js           # Database schema
+│   │   └── new/
+│   └── layout.js
+│
+├── convex/
+│   ├── groups.js
+│   └── schema.js
+│
 ├── lib/
 │   └── inngest/
-│       └── client.js       # Inngest client setup
+│       └── client.js
+│
 ├── public/
-│   └── logos/              # Static assets
-└── .env.local              # Environment variables (not committed)
+│   └── logos/
+│
+├── .env.local
+├── package.json
+└── README.md
 ```
 
+### Main Directories
+
+**`app/`**
+Contains application pages, routes, layouts, and API endpoints using the Next.js App Router.
+
+**`convex/`**
+Contains the database schema and backend functions responsible for groups, expenses, and balance calculations.
+
+**`lib/inngest/`**
+Contains the configuration required for background jobs and event-driven functions.
+
+**`public/`**
+Stores static resources such as logos and images.
+
 ---
 
-## Environment Variables
 
-| Variable | Description |
-|----------|-------------|
-| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk publishable key (from Clerk dashboard) |
-| `CLERK_SECRET_KEY` | Clerk secret key (from Clerk dashboard) |
-| `NEXT_PUBLIC_CONVEX_URL` | Your Convex deployment URL |
+##  Future Improvements
+
+Possible features that can be added in future versions include:
+
+* Direct expense settlement between users
+* Email and in-app payment reminders
+* Expense categories and spending analytics
+* Receipt image uploads
+* Multiple currency support
+* Group activity history
+* Monthly expense reports
+* Exporting expense data
+* Payment gateway integration
 
 ---
 
-## Contributing
+##  License
 
-1. Fork the repository
-2. Create a new branch (`git checkout -b feature/your-feature`)
-3. Commit your changes (`git commit -m 'Add some feature'`)
-4. Push to the branch (`git push origin feature/your-feature`)
-5. Open a Pull Request
+This project is intended for educational and development purposes.
